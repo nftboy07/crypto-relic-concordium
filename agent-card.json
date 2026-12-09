@@ -1,0 +1,77 @@
+{
+  "name": "Crypto Relic",
+  "description": "Crypto Relic is a guardrailed AI agent with identity accountability on Concordium. Every tool call the agent performs runs through a gateway that checks its on-chain registration in the CIS-8004 Agent Registry and anchors an auditable record of the action (tool name, SHA-256 hash of the action payload, timestamp) on Concordium testnet, attributable to its identity-verified owner account. Built for EU AI Act Article 12 style record-keeping: what the agent did, when, and under whose accountability - with no personal data on-chain.",
+  "url": "https://c2496c71bdddff.app.lhr.life/.well-known/agent-card.json",
+  "version": "1.0.0",
+  "defaultInputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "authentication": {
+    "schemes": []
+  },
+  "skills": [
+    {
+      "id": "guarded-tool-calls",
+      "name": "Guarded tool calls",
+      "description": "Executes agent tool calls only after verifying the agent registration is active in the Concordium CIS-8004 Agent Registry.",
+      "tags": [
+        "guardrails",
+        "identity",
+        "concordium"
+      ]
+    },
+    {
+      "id": "audit-trail",
+      "name": "On-chain audit trail",
+      "description": "Anchors a hash-chained record of every agent action on Concordium testnet for accountability and EU AI Act Article 12 record-keeping.",
+      "tags": [
+        "audit",
+        "accountability",
+        "eu-ai-act"
+      ]
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9VMojko9V8WRnfKAh8",
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3yHXQRfzYZ3X3h9CwbHmsUMK2v7LzoEktuzJLE3XXeyiFDuvno"
+          },
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3yHXQRfzYZ3X3h9CwbHmsUMK2v7LzoEktuzJLE3XXeyiFDuvno",
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9VMojko9V8WRnfKAh8",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
+  },
+  "provider": {
+    "organization": "Crypto Relic"
+  },
+  "registrations": [
+    {
+      "agentId": 2126,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ]
+}
