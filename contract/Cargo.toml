@@ -1,0 +1,13 @@
+[package]
+name = "agent-action-log"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+concordium-std = { version = "10", default-features = false }
+
+[profile.release]
+opt-level = 2
